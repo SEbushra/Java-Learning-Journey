@@ -54,12 +54,17 @@ public class UserService {
         return user;
     }
 
-    public User changePassword(User user, String password) {
-        String hashedPassword = passwordHasher.hashPassword(password);
+    public User changePassword(User user, String currentPassword, String newPassword) {
 
-        User.setPassword(hashedPassword);
+        if (!(currentPassword == user.gethashedPassword())) {
+            throw new IllegalArgumentException("Invalid password.");
+        }
 
-        userRepository.save(User);
+        String newHashedPassword = passwordHasher.hashPassword(newPassword);
+
+        user.setPassword(newHashedPassword);
+
+        userRepository.save(user);
 
         return user;
     }
