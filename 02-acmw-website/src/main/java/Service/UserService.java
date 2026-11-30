@@ -56,21 +56,26 @@ public class UserService {
 
     public User changePassword(User user, String currentPassword, String newPassword) {
 
-        if (!(currentPassword == user.gethashedPassword())) {
+        if (!(passwordHasher.verifyPassword(currentPassword, user.gethashedPassword()))) {
             throw new IllegalArgumentException("Invalid password.");
         }
 
         String newHashedPassword = passwordHasher.hashPassword(newPassword);
 
-        user.setPassword(newHashedPassword);
+        user.setPasswordHash(newHashedPassword);
 
         userRepository.save(user);
 
         return user;
     }
 
-    getUserById(){
-
+    User getUserById(int id) {
+        Optional<User> user = userRepository.findUserById(id);
+        if (user.isEmpty()) {
+            throw new IllegalArgumentException("User not found.");
+        } else {
+            return user.get();
+        }
     }
 
 }
