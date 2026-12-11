@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Lesson {
@@ -5,13 +6,68 @@ public class Lesson {
     private String lessonTitle;
     private String lessonLink;
     private String lessonDescription;
-    List<String> sheets;
+    private List<String> sheets;
 
-    Lesson(String lessonTitle, String lessonLink, String lessonDescription, List<String> sheets) {
-        this.lessonTitle = lessonTitle;
-        this.lessonLink = lessonLink;
-        this.lessonDescription = lessonDescription;
+    public Lesson(String lessonTitle, String lessonLink, String lessonDescription, List<String> sheets) {
+        setLessonTitle(lessonTitle);
+        setLessonLink(lessonLink);
+        setLessonDescription(lessonDescription);
+        setSheets(sheets);
 
+    }
+
+    public void setLessonTitle(String lessonTitle) {
+        if (lessonTitle == null || lessonTitle.isBlank()) {
+            throw new IllegalArgumentException("Lesson title cannot be empty.");
+        }
+
+        this.lessonTitle = lessonTitle.trim();
+    }
+
+    public void setLessonLink(String lessonLink) {
+        if (lessonLink == null || lessonLink.isBlank()) {
+            throw new IllegalArgumentException("Lesson link cannot be empty.");
+        }
+
+        this.lessonLink = lessonLink.trim();
+    }
+
+    public void setLessonDescription(String lessonDescription) {
+        if (lessonDescription == null || lessonDescription.isBlank()) {
+            throw new IllegalArgumentException("Lesson description cannot be empty.");
+        }
+
+        this.lessonDescription = lessonDescription.trim();
+    }
+
+    public void setSheets(List<String> sheets) {
+        if (sheets == null) {
+            this.sheets = new ArrayList<>();
+        }
+
+        else {
+            this.sheets = new ArrayList<>(sheets);
+        }
+    }
+
+    public String getLessonTitle() {
+        return lessonTitle;
+    }
+
+    public String getLessonLink() {
+        return lessonLink;
+    }
+
+    public String getLessonDescription() {
+        return lessonDescription;
+    }
+
+    public List<String> getSheets() {
+        return new ArrayList<>(sheets);
+    }
+
+    public int getId() {
+        return id;
     }
 
 }

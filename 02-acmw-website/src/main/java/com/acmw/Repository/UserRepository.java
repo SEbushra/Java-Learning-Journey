@@ -8,7 +8,7 @@ public interface UserRepository {
 
     Optional<User> findUserById(int id);
 
-    Optional<User> findByEmail(String email);
+    Optional<User> findUserByEmail(String email);
 
     boolean existsByEmailAndIdNot(String email, int id);
 }
