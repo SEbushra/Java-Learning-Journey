@@ -1,3 +1,5 @@
+package com.acmw.Model;
+
 public class User {
     private final int id;
     private String fullName;
@@ -5,13 +7,12 @@ public class User {
     private String hashedPassword;
     private Role role;
 
-    User(String fullName , String email , String hashedPassword){
+    User(String fullName, String email, String hashedPassword) {
 
         setFullName(fullName);
         setEmail(email);
         setPasswordHash(hashedPassword);
 
-        
     }
 
     public int getId() {
@@ -34,9 +35,8 @@ public class User {
         return role;
     }
 
-
     public void setFullName(String fullName) {
-        if(fullName==null || fullName.isBlank()){
+        if (fullName == null || fullName.isBlank()) {
             throw new IllegalArgumentException("Full name cannot be empty.");
         }
 
@@ -44,15 +44,15 @@ public class User {
     }
 
     public void setEmail(String email) {
-        if(email==null || !email.contains("@") || !email.contains(".")){
+        if (email == null || !email.contains("@") || !email.contains(".")) {
             throw new IllegalArgumentException("Please enter a valid email address.");
         }
         this.email = email.trim();
     }
 
-    public void setPasswordHash(String hashedPassword){
-        if(hashedPassword==null ||hashedPassword.isBlank()){
-            throw new IllegalArgumentException ("Password cannot be empty.");
+    public void setPasswordHash(String hashedPassword) {
+        if (hashedPassword == null || hashedPassword.isBlank()) {
+            throw new IllegalArgumentException("Password cannot be empty.");
         }
         this.hashedPassword = hashedPassword;
     }

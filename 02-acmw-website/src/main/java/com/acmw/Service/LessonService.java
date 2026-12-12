@@ -1,3 +1,5 @@
+package com.acmw.Service;
+
 public class LessonService {
     private final LessonRepository lessonRepository;
 
