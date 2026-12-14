@@ -110,4 +110,19 @@ public class MySQLUserRepository implements UserRepository {
         }
 
     }
+
+    @Override
+    public boolean existsByEmailAndIdNot(String email, int id) {
+        String sql = "SELECT COUNT(*) FROM users WHERE email = ? AND id != ?";
+        try(Connection connection = DatabaseConnection..getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery();){
+                statement.setString(1, email);
+                statement.setInt(2, id);
+            }
+        
+        catch(SQLException e){
+            
+        }
+    }
 }
