@@ -17,7 +17,7 @@ public class MySQLUserRepository implements UserRepository {
         String sql = "INSERT INTO users (full_name, email, hashed_password, role) VALUES (?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql);) {
+            PreparedStatement statement = connection.prepareStatement(sql);) {
             statement.setString(1, user.getFullName());
             statement.setString(2, user.getEmail());
             statement.setString(3, user.getHashedPassword());
@@ -114,15 +114,60 @@ public class MySQLUserRepository implements UserRepository {
     @Override
     public boolean existsByEmailAndIdNot(String email, int id) {
         String sql = "SELECT COUNT(*) FROM users WHERE email = ? AND id != ?";
-        try(Connection connection = DatabaseConnection..getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery();){
-                statement.setString(1, email);
-                statement.setInt(2, id);
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);) {
+            statement.setString(1, email);
+            statement.setInt(2, id);
+
+            try (ResultSet resultSet = statement.executeQuery();) {
+
             }
-        
-        catch(SQLException e){
-            
+
         }
+
+        catch (SQLException e) {
+            throw new RuntimeException("Failed to find user.", e);
+        }
+
+        resultSet.next();
+
+        return resultSet.getInt(1) > 0;
     }
+
+    @Override
+        public Optional<User> findUserById(int id){
+        String sql="SELECT  * from users where id= ?";
+        try(Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);){
+
+        statement.setInt(1,id);
+
+        try(ResultSet resultSet =statement.executeQuery();){
+            
+            if (resultSet.nextInt(){
+                User user = new User(
+                resultSet.getInt("id"),
+                resultSet.getString("full_name"),
+                resultSet.getString("email"),
+                resultSet.getString("hashed_password"),
+                Role.valueOf(resultSet.getString("Role"))
+                );
+
+                return Optional.of(user);
+            }
+
+            else {
+                return Optional.empty();
+            }
+
+        }
+
+        }
+
+        catch(SQLException e){
+            throw new RuntimeException("Failed to find user.",e);
+        }
+    
+    }
+
 }
