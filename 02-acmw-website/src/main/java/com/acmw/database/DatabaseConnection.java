@@ -1,4 +1,4 @@
-package main.java.com.acmw.database;
+package com.acmw.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

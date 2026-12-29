@@ -1,18 +1,27 @@
 package com.acmw.Model;
 
 public class User {
-    private final int id;
+    private int id;
     private String fullName;
     private String email;
     private String hashedPassword;
-    private Role role;
+    Role role;
 
-    User(String fullName, String email, String hashedPassword) {
+    public User() {
+    }
+
+    public User(String fullName, String email, String hashedPassword) {
 
         setFullName(fullName);
         setEmail(email);
         setPasswordHash(hashedPassword);
 
+    }
+
+    public User(int id, String fullName, String email, String hashedPassword, Role role) {
+        this(fullName, email, hashedPassword);
+        this.id = id;
+        this.role = role;
     }
 
     public int getId() {
@@ -55,6 +64,10 @@ public class User {
             throw new IllegalArgumentException("Password cannot be empty.");
         }
         this.hashedPassword = hashedPassword;
+    }
+
+    public void setHashedPassword(String hashedPassword) {
+        setPasswordHash(hashedPassword);
     }
 
 }

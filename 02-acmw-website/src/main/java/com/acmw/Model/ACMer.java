@@ -1,5 +1,7 @@
+package com.acmw.Model;
+
 public class ACMer extends User {
-    changeUserRole(User user , Role newRole){
+    void changeUserRole(User user , Role newRole){
             user.role = newRole;
     }
 }

@@ -1,23 +1,36 @@
 package com.acmw.Service;
 
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Optional;
+
+import com.acmw.Model.Lesson;
+import com.acmw.Model.Sheet;
+import com.acmw.Repository.LessonRepository;
+
 public class LessonService {
+
     private final LessonRepository lessonRepository;
 
     public LessonService(LessonRepository lessonRepository) {
         this.lessonRepository = lessonRepository;
     }
 
-    public Lesson addLesson(String title, String link, String description, List<String> sheets) {
-        if (sheets == null) {
-            sheets = new ArrayList<String>();
-        }
-        Lesson lesson = new Lesson(title, link, description, sheets);
+    public void addLesson(String title, String link, String description, List<Sheet> sheets) {
 
-        Lesson savedLesson = lessonRepository.save(lesson);
-        return savedLesson;
+        Lesson lesson = new Lesson.Builder()
+                .lessonTitle(title)
+                .lessonLink(link)
+                .lessonDescription(description)
+                .sheets(sheets)
+                .build();
+
+        lessonRepository.save(lesson);
     }
 
-    public Lesson editLesson(int id, String title, String link, String description, List<String> sheets) {
+    public void editLesson(int id, String title, String link,
+            String description, List<Sheet> sheets) {
+
         Optional<Lesson> result = lessonRepository.findLessonById(id);
 
         if (result.isEmpty()) {
@@ -30,8 +43,8 @@ public class LessonService {
         lesson.setLessonLink(link);
         lesson.setLessonDescription(description);
         lesson.setSheets(sheets);
-        return lessonRepository.save(lesson);
 
+        lessonRepository.update(lesson);
     }
 
     public void deleteLesson(int id) {
@@ -40,5 +53,13 @@ public class LessonService {
         }
 
         lessonRepository.deleteById(id);
+    }
+
+    public Optional<Lesson> getLessonById(int id) {
+        return lessonRepository.findLessonById(id);
+    }
+
+    public List<Lesson> getAllLessons() {
+        return lessonRepository.findAll();
     }
 }

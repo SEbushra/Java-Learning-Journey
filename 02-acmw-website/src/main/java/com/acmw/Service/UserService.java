@@ -2,15 +2,18 @@ package com.acmw.Service;
 
 import java.util.Optional;
 
-import main.jUserServicew.model.User;
+import com.acmw.Model.User;
+import com.acmw.Repository.UserRepository;
+import com.acmw.Security.PasswordHasher;
 
 public class UserService {
-    private UserRepository userRepository;
+
+    private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        passwordHasher = new PasswordHasher();
+        this.passwordHasher = new PasswordHasher();
     }
 
     public User registerUser(String fullName, String email, String password) {
@@ -29,55 +32,59 @@ public class UserService {
     }
 
     public User loginUser(String email, String password) {
-        Optional<User> result = userRepository.findByEmail(email);
+
+        Optional<User> result = userRepository.findUserByEmail(email);
 
         if (result.isEmpty()) {
-            throw new IllegalArgumentException("Invalid email ");
+            throw new IllegalArgumentException("Invalid email or password.");
         }
 
         User user = result.get();
 
         if (!passwordHasher.verifyPassword(password, user.getHashedPassword())) {
-            throw new IllegalArgumentException("Invalid password.");
+            throw new IllegalArgumentException("Invalid email or password.");
         }
 
         return user;
     }
 
     public User updateProfile(User user, String email, String name) {
+
         if (userRepository.existsByEmailAndIdNot(email, user.getId())) {
             throw new IllegalArgumentException("Email already exists.");
         }
+
         user.setEmail(email);
         user.setFullName(name);
 
-        userRepository.save(user);
+        userRepository.update(user);
 
         return user;
     }
 
     public User changePassword(User user, String currentPassword, String newPassword) {
 
-        if (!(passwordHasher.verifyPassword(currentPassword, user.gethashedPassword()))) {
+        if (!passwordHasher.verifyPassword(currentPassword, user.getHashedPassword())) {
             throw new IllegalArgumentException("Invalid password.");
         }
 
         String newHashedPassword = passwordHasher.hashPassword(newPassword);
 
-        user.setPasswordHash(newHashedPassword);
+        user.setHashedPassword(newHashedPassword);
 
-        userRepository.save(user);
+        userRepository.update(user);
 
         return user;
     }
 
-    User getUserById(int id) {
-        Optional<User> user = userRepository.findUserById(id);
-        if (user.isEmpty()) {
-            throw new IllegalArgumentException("User not found.");
-        } else {
-            return user.get();
-        }
-    }
+    public User getUserById(int id) {
 
+        Optional<User> result = userRepository.findUserById(id);
+
+        if (result.isEmpty()) {
+            throw new IllegalArgumentException("User not found.");
+        }
+
+        return result.get();
+    }
 }

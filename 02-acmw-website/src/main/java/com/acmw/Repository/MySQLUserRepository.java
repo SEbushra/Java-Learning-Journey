@@ -1,4 +1,4 @@
-package main.java.com.acmw.Repository;
+package com.acmw.Repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -6,9 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
+import com.acmw.Model.Role;
 import com.acmw.Model.User;
 
-import main.java.com.acmw.database.DatabaseConnection;
+import com.acmw.database.DatabaseConnection;
 
 public class MySQLUserRepository implements UserRepository {
 
@@ -120,7 +121,9 @@ public class MySQLUserRepository implements UserRepository {
             statement.setInt(2, id);
 
             try (ResultSet resultSet = statement.executeQuery();) {
+                resultSet.next();
 
+                return resultSet.getInt(1) > 0;
             }
 
         }
@@ -128,46 +131,25 @@ public class MySQLUserRepository implements UserRepository {
         catch (SQLException e) {
             throw new RuntimeException("Failed to find user.", e);
         }
-
-        resultSet.next();
-
-        return resultSet.getInt(1) > 0;
     }
 
     @Override
-        public Optional<User> findUserById(int id){
-        String sql="SELECT  * from users where id= ?";
-        try(Connection connection = DatabaseConnection.getConnection();
-        PreparedStatement statement = connection.prepareStatement(sql);){
+    public void update(User user) {
+        String sql = "UPDATE users SET full_name = ?, email = ?, hashed_password = ?, role = ? WHERE id = ?";
 
-        statement.setInt(1,id);
-
-        try(ResultSet resultSet =statement.executeQuery();){
-            
-            if (resultSet.nextInt(){
-                User user = new User(
-                resultSet.getInt("id"),
-                resultSet.getString("full_name"),
-                resultSet.getString("email"),
-                resultSet.getString("hashed_password"),
-                Role.valueOf(resultSet.getString("Role"))
-                );
-
-                return Optional.of(user);
-            }
-
-            else {
-                return Optional.empty();
-            }
-
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);) {
+            statement.setString(1, user.getFullName());
+            statement.setString(2, user.getEmail());
+            statement.setString(3, user.getHashedPassword());
+            statement.setString(4, user.getRole().name());
+            statement.setInt(5, user.getId());
+            statement.executeUpdate();
         }
 
+        catch (SQLException e) {
+            throw new RuntimeException("Failed to update user.", e);
         }
-
-        catch(SQLException e){
-            throw new RuntimeException("Failed to find user.",e);
-        }
-    
     }
 
 }

@@ -1,3 +1,5 @@
+package com.acmw.Model;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,14 +8,21 @@ public class Lesson {
     private String lessonTitle;
     private String lessonLink;
     private String lessonDescription;
-    private List<String> sheets;
+    private List<Sheet> sheets;
 
-    public Lesson(String lessonTitle, String lessonLink, String lessonDescription, List<String> sheets) {
+    public Lesson(String lessonTitle, String lessonLink, String lessonDescription, List<Sheet> sheets) {
         setLessonTitle(lessonTitle);
         setLessonLink(lessonLink);
         setLessonDescription(lessonDescription);
         setSheets(sheets);
 
+    }
+
+    public Lesson(int id, String lessonTitle, String lessonLink,
+            String lessonDescription, List<Sheet> sheets) {
+
+        this(lessonTitle, lessonLink, lessonDescription, sheets);
+        this.id = id;
     }
 
     public void setLessonTitle(String lessonTitle) {
@@ -40,7 +49,7 @@ public class Lesson {
         this.lessonDescription = lessonDescription.trim();
     }
 
-    public void setSheets(List<String> sheets) {
+    public void setSheets(List<Sheet> sheets) {
         if (sheets == null) {
             this.sheets = new ArrayList<>();
         }
@@ -62,12 +71,47 @@ public class Lesson {
         return lessonDescription;
     }
 
-    public List<String> getSheets() {
+    public List<Sheet> getSheets() {
         return new ArrayList<>(sheets);
     }
 
     public int getId() {
         return id;
+    }
+
+    public static class Builder {
+        private String lessonTitle;
+        private String lessonLink;
+        private String lessonDescription;
+        private List<Sheet> sheets = new ArrayList<>();;
+
+        public Builder lessonTitle(String lessonTitle) {
+            this.lessonTitle = lessonTitle;
+            return this;
+        }
+
+        public Builder lessonLink(String lessonLink) {
+            this.lessonLink = lessonLink;
+            return this;
+        }
+
+        public Builder lessonDescription(String lessonDescription) {
+            this.lessonDescription = lessonDescription;
+            return this;
+        }
+
+        public Builder sheets(List<Sheet> sheets) {
+            this.sheets = sheets;
+            return this;
+        }
+
+        public Lesson build() {
+            return new Lesson(
+                    lessonTitle,
+                    lessonLink,
+                    lessonDescription,
+                    sheets);
+        }
     }
 
 }

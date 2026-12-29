@@ -1,4 +1,6 @@
-import main.java.com.acmw.model.User;
+package com.acmw.Repository;
+
+import com.acmw.Model.User;
 import java.util.Optional;
 
 public interface UserRepository {
@@ -11,4 +13,6 @@ public interface UserRepository {
     Optional<User> findUserByEmail(String email);
 
     boolean existsByEmailAndIdNot(String email, int id);
+
+    void update(User user);
 }
